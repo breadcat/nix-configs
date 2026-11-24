@@ -201,13 +201,9 @@ in
     wants = [ "network-online.target" ];
     after = [ "network-online.target" ];
     before = [ "podman-traefik.service" ];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-    };
+    serviceConfig = { Type = "oneshot"; RemainAfterExit = true; };
     script = ''
-      ${pkgs.podman}/bin/podman network exists proxy ||
-        ${pkgs.podman}/bin/podman network create proxy
+      ${pkgs.podman}/bin/podman network exists proxy || ${pkgs.podman}/bin/podman network create proxy
     '';
   };
 
