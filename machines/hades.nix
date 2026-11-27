@@ -37,6 +37,7 @@
     gping
     miller
     nmap
+    speedtest-go
     # sort:end
   ];
 
