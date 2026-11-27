@@ -137,6 +137,15 @@ in
         volumes = [ "/home/${vars.user.username}/docker/jackett:/config" "/home/${vars.user.username}/vault/watch:/downloads" ];
       };
 
+      silverbullet = {
+        autoStart = true;
+        dependsOn = [ "traefik" ];
+        image = "ghcr.io/silverbulletmd/silverbullet";
+        labels = autoUpdate // routeLabels "silverbullet" (host "notes") 3000 { };
+        networks = [ "proxy" ];
+        volumes = [ "/home/${vars.user.username}/docker/silverbullet:/data" ];
+      };
+
       stagit = {
         autoStart = true;
         dependsOn = [ "traefik" ];
