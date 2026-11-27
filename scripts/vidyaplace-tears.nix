@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ vars, pkgs, ... }:
 
 {
 
@@ -6,7 +6,7 @@
     (pkgs.writeShellScriptBin "vidyaplace-tears" ''
 
     # variables
-      player="''${1:-Calico}"
+      player="''${1:-${vars.user.vidya}}"
 
     # process
       printf "Player: %s\n" "$player"

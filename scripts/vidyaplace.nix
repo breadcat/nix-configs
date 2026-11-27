@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ vars, pkgs, ... }:
 
 let
   vidyaplace = pkgs.buildFHSEnv {
@@ -10,10 +10,10 @@ let
     ];
     runScript = pkgs.writeShellScript "vidyaplace-inner" ''
       # variables
-      # launcher_uri="https://vidyaplace.org/files/vidyaplace_launcher.jar"
       launcher_uri="https://vidyaplace.org/files/client/vidyaplace.jar"
       config_file="$HOME/.vscape2/settings.ini"
       declare -a configs=(
+        "username=${vars.user.vidya}"
         "dropPosition=2"
         "enabled=true"
         "hideAfter=3"
