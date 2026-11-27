@@ -8,6 +8,7 @@ let
     "newtaboverride@agenedia.com" = "new-tab-override";
     "sponsorBlocker@ajay.app" = "sponsorblock";
     "uBlock0@raymondhill.net" = "ublock-origin";
+    "proton-theme@mozilla.org" = "firefox-proton";
   };
 in
 
@@ -45,7 +46,6 @@ in
             "browser.newtab.privateAllowed" = true; # hide new tab warning in private too
             "browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons" = false; # recommend extensions while I browse
             "browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features" = false; # recommend features while I browse
-            "browser.nova.enabled" = false; # disable new ugly gradient themes
             "browser.profiles.enabled" = false; # disable profiles
             "browser.search.suggest.enabled" = false; # disable search suggestions in urlbar
             "browser.sessionstore.resume_from_crash" = false; # don't prompt to restore the previous session on startup
@@ -58,7 +58,7 @@ in
             "browser.urlbar.showSearchTerms.enabled" = false; # always show address in address bar
             "browser.urlbar.suggest.quicksuggest.all" = false; # disable suggestions in urlbar
             "browser.urlbar.suggest.quicksuggest.sponsored" = false; # disable sponsored suggestions in urlbar
-            "extensions.activeThemeID" = "firefox-compact-dark@mozilla.org";
+            "extensions.activeThemeID" = "proton-theme@mozilla.org"; # grey theme
             "extensions.autoDisableScopes" = 0; # enable extensions by default
             "extensions.formautofill.creditCards.enabled" = false; # disable credit card saving
             "general.autoScroll" = true; # middle mouse page scroll instead of paste
