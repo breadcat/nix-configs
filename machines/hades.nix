@@ -13,7 +13,6 @@
     ../common/syncthing.nix
     ../common/user.nix
     ../common/wsl.nix
-    ../scripts/notes.nix
     ../scripts/pbx.nix
     # sort:end
   ];

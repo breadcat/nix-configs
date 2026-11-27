@@ -24,7 +24,6 @@
     ../scripts/blog-duolingo.nix
     ../scripts/blog-status.nix
     ../scripts/magnets.nix
-    ../scripts/notes.nix
     ../scripts/restic.nix
     ../scripts/stagit-generate.nix
     ../scripts/taudiobooker.nix

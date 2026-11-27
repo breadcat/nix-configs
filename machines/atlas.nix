@@ -33,7 +33,6 @@
     ../scripts/duplicate-filenames.nix
     ../scripts/duupmove.nix
     ../scripts/hyprland-alt-toggle.nix
-    ../scripts/notes.nix
     ../scripts/power-menu.nix
     ../scripts/restic.nix
     ../scripts/seedy.nix

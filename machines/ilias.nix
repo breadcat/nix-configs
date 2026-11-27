@@ -39,7 +39,6 @@
     ../scripts/ctimerename.nix
     ../scripts/duplicate-filenames.nix
     ../scripts/duupmove.nix
-    ../scripts/notes.nix
     ../scripts/overtid.nix
     ../scripts/payslips.nix
     ../scripts/pbx.nix
