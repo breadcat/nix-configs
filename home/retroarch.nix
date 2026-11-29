@@ -11,7 +11,7 @@ let
     "dolphin"
     "flycast"
     "genesis-plus-gx"
-    "melonds"
+    "melondsds"
     "mesen"
     "mgba"
     "parallel-n64"
