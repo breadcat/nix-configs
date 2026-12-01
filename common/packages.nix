@@ -7,7 +7,6 @@
     file
     fish
     fzf
-    gallery-dl
     git
     htop
     imagemagick

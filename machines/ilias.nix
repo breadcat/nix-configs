@@ -81,6 +81,7 @@
   environment.systemPackages = with pkgs; [
     # sort:start
     czkawka # duplicate file finder
+    gallery-dl
     jdupes # duplicate file finder
     mmv # mass renamer
     optipng
