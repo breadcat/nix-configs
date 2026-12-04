@@ -19,7 +19,7 @@
           id = "plug_weekday_schedule";
           triggers = [
             { trigger = "time"; at = "21:45:00"; weekday = [ "mon" "tue" "wed" "thu" "fri" ]; id = "turn_on"; }
-            { trigger = "time"; at = "23:30:00"; weekday = [ "mon" "tue" "wed" "thu" "fri" ]; id = "turn_off"; }
+            { trigger = "time"; at = "22:30:00"; weekday = [ "mon" "tue" "wed" "thu" "fri" ]; id = "turn_off"; }
           ];
           actions = [
             {
