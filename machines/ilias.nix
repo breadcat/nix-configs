@@ -35,7 +35,6 @@
     ../scripts/backup-local.nix
     ../scripts/blog-music.nix
     ../scripts/blog-sort-languages.nix
-    ../scripts/blog-weight.nix
     ../scripts/ctimerename.nix
     ../scripts/duplicate-filenames.nix
     ../scripts/duupmove.nix
