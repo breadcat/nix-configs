@@ -7,11 +7,11 @@
     environment.systemPackages = [
     (pkgs.stdenvNoCC.mkDerivation rec {
       pname = "openantigrav";
-      version = "20261127-7449788";
+      version = "20261207-8e331fb";
 
       src = pkgs.fetchurl {
         url = "https://github.com/topaxi/OpenAntiGrav/releases/download/nightly/OpenAntiGrav-nightly-${version}-linux-x86_64.tar.gz";
-        hash = "sha256-iYbF4Ss/ldgG7BVfxNzyfp4EPkiad4IYp4qVKJ5Te5c=";
+        hash = "sha256-LxI43JniUz9XDHo+PCqbmjbH4C5d4QO5JLkOJVALZWo=";
       };
 
       nativeBuildInputs = [
