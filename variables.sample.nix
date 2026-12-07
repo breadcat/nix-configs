@@ -1,7 +1,7 @@
 { lib }:
 
 rec {
-  hm-version = "26.05";
+  hm-version = "26.11";
   user = rec {
     fullname = "Peter";
     username = lib.strings.toLower fullname;
