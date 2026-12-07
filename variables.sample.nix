@@ -17,7 +17,10 @@ rec {
       county = "North Fakesburg";
       postcode = "AB1 1CD";
     };
-    };
+    vidya = "Username";
+    longitude = 55;
+    latitude = -2;
+  };
   secrets = {
     sshkey = "ssh-rsa yourpubkeyhere";
     sshport = 2222;
@@ -29,9 +32,9 @@ rec {
     privatekey = "path/to/private.key";
     zerotier = "";
     cloudflare = "";
-    };
+  };
   syncthing = {
     machine1 = "id-number-1";
     machine2 = "id-number-2";
-    };
+  };
 }

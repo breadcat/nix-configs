@@ -9,6 +9,8 @@
         name = "Home";
         time_zone = "Europe/London";
         unit_system = "metric";
+        longitude = vars.user.longitude;
+        latitude = vars.user.latitude;
       };
       http = { use_x_forwarded_for = true; trusted_proxies = [ "127.0.0.1" ]; };
       default_config = {};
