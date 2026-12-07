@@ -4,10 +4,10 @@ let
   hyprland-alt-toggle = pkgs.writeShellScriptBin "hyprland-alt-toggle" ''
     set -euo pipefail
 
-    STATE_FILE="''${XDG_RUNTIME_DIR:-/tmp}/hyprland-alt-toggle.state"
-
-    DRAG_KEYS="ALT + mouse:272"
-    RESIZE_KEYS="ALT + mouse:273"
+    DRAG_KEY="mouse:272"
+    RESIZE_KEY="mouse:273"
+    DRAG_KEYS="ALT + $DRAG_KEY"
+    RESIZE_KEYS="ALT + $RESIZE_KEY"
 
     hl_eval() {
         # Runs a Lua expression via hyprctl eval and surfaces errors.
@@ -24,19 +24,33 @@ let
         fi
     }
 
+    # Succeeds if an ALT + <key> mouse bind is currently registered.
+    # $1 = key, e.g. mouse:272. ALT is modmask 8.
+    bound() {
+        hyprctl binds -j | ${pkgs.jq}/bin/jq -e --arg k "$1" \
+            'any(.[]; .mouse == true and .modmask == 8 and .key == $k)' \
+            >/dev/null
+    }
+
     do_unbind() {
         echo "Unbinding $DRAG_KEYS (drag) and $RESIZE_KEYS (resize)..."
-        hl_eval "hl.unbind('$DRAG_KEYS')"
-        hl_eval "hl.unbind('$RESIZE_KEYS')"
-        touch "$STATE_FILE"
+        if bound "$DRAG_KEY"; then
+            hl_eval "hl.unbind('$DRAG_KEYS')"
+        fi
+        if bound "$RESIZE_KEY"; then
+            hl_eval "hl.unbind('$RESIZE_KEYS')"
+        fi
         echo "Done. Alt+Click is now free for other apps."
     }
 
     do_rebind() {
         echo "Rebinding $DRAG_KEYS to window.drag and $RESIZE_KEYS to window.resize..."
-        hl_eval "hl.bind('$DRAG_KEYS', hl.dsp.window.drag(), { mouse = true })"
-        hl_eval "hl.bind('$RESIZE_KEYS', hl.dsp.window.resize(), { mouse = true })"
-        rm -f "$STATE_FILE"
+        if ! bound "$DRAG_KEY"; then
+            hl_eval "hl.bind('$DRAG_KEYS', hl.dsp.window.drag(), { mouse = true })"
+        fi
+        if ! bound "$RESIZE_KEY"; then
+            hl_eval "hl.bind('$RESIZE_KEYS', hl.dsp.window.resize(), { mouse = true })"
+        fi
         echo "Done. Hyprland's Alt+Click window drag/resize is restored."
     }
 
@@ -48,7 +62,7 @@ let
             do_rebind
             ;;
         toggle)
-            if [[ -f "$STATE_FILE" ]]; then
+            if ! bound "$DRAG_KEY"; then
                 do_rebind
             else
                 do_unbind
