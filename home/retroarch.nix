@@ -46,6 +46,8 @@ in
       input_driver = "wayland";
       menu_driver = "xmb";
       rgui_browser_directory = "/tank/media/games";
+      savefile_directory = "~/vault/saves";
+      savestate_directory = "~/vault/saves/states";
       system_directory = "/tank/media/games/.firmware";
       video_driver = "vulkan";
       video_fullscreen = "true";
