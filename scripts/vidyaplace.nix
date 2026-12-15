@@ -1,8 +1,8 @@
 { vars, pkgs, ... }:
 
 let
-  vidyaplace = pkgs.buildFHSEnv {
-    name = "vidyaplace";
+  vidyaplace-fhs = pkgs.buildFHSEnv {
+    name = "vidyaplace-fhs";
     targetPkgs = pkgs: [
       pkgs.jdk8
       pkgs.curl
@@ -55,9 +55,21 @@ let
       # launch game
       echo "Launching game..."
       export _JAVA_AWT_WM_NONREPARENTING=1
-      java -jar "/tmp/$(basename $launcher_uri)"
+      export MALLOC_ARENA_MAX=2
+      exec java -Xmx2g -XX:MaxDirectMemorySize=512m \
+           -XX:+ExitOnOutOfMemoryError \
+           -XX:NativeMemoryTracking=summary \
+           -jar "/tmp/$(basename $launcher_uri)"
     '';
   };
+
+  vidyaplace = pkgs.writeShellScriptBin "vidyaplace" ''
+    exec ${pkgs.systemd}/bin/systemd-run --user --scope --quiet --collect \
+      -p MemoryHigh=3G \
+      -p MemoryMax=4G \
+      -p MemorySwapMax=0 \
+      ${vidyaplace-fhs}/bin/vidyaplace-fhs "$@"
+  '';
 
 in {
   imports = [ ./vidyaplace-tears.nix ];
