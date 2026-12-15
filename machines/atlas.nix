@@ -31,6 +31,7 @@
     ../common/user.nix
     ../common/ydotool.nix
     ../common/zerotier.nix
+    ../common/zram.nix
     ../scripts/ctimerename.nix
     ../scripts/duplicate-filenames.nix
     ../scripts/duupmove.nix
