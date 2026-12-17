@@ -7,6 +7,7 @@
   imports = [
     # sort:start
     # ../common/cec-mini-kb.nix
+    ../common/abogen.nix
     ../common/boot-systemd.nix
     ../common/bruschetta.nix
     ../common/devel.nix
