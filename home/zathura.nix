@@ -1,5 +1,35 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
+let
+  keys = {
+    "h" = "scroll left";
+    "j" = "scroll down";
+    "k" = "scroll up";
+    "l" = "scroll right";
+    "<Space>" = "scroll down";
+    "<S-Space>" = "scroll up";
+    "<C-d>" = "scroll half-down";
+    "<C-u>" = "scroll half-up";
+    "gg" = "goto top";
+    "G" = "goto bottom";
+    "+" = "zoom in";
+    "-" = "zoom out";
+    "=" = "zoom in";
+    "i" = "adjust_window width";
+    "o" = "adjust_window best-fit";
+    "r" = "rotate";
+    "<C-r>" = "recolor";
+    "<C-f>" = "toggle_fullscreen";
+    "q" = "quit";
+  };
+
+  forModes = modes: maps:
+    lib.listToAttrs (lib.concatMap
+      (mode: lib.mapAttrsToList
+        (key: action: lib.nameValuePair "[${mode}] ${key}" action)
+        maps)
+      modes);
+in
 {
   programs.zathura = {
     enable = true;
@@ -42,26 +72,7 @@
       recolor-keephue = true;
     };
 
-    mappings = {
-      "h" = "scroll left";
-      "j" = "scroll down";
-      "k" = "scroll up";
-      "l" = "scroll right";
-      "<Space>" = "scroll down";
-      "<S-Space>" = "scroll up";
-      "<C-d>" = "scroll half-down";
-      "<C-u>" = "scroll half-up";
-      "gg" = "goto top";
-      "G" = "goto bottom";
-      "+" = "zoom in";
-      "-" = "zoom out";
-      "=" = "zoom in";
-      "i" = "adjust_window width";
-      "o" = "adjust_window best-fit";
-      "r" = "rotate";
-      "<C-r>" = "recolor";
-      "<C-f>" = "toggle_fullscreen";
-      "q" = "quit";
-    };
+    mappings = forModes [ "normal" "fullscreen" ] keys;
+
   };
 }
