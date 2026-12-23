@@ -19,15 +19,23 @@ let
     "ppsspp"
     "sameboy"
     "snes9x"
-    "swanstation"
     # sort:end
     ];
+
+  # Build goosestation from source
+  goosestation = import ../common/goosestation.nix { inherit lib pkgs; };
+  coreInfo = pkgs.symlinkJoin {
+    name = "libretro-core-info-with-goosestation";
+    paths = [ pkgs.libretro-core-info goosestation ];
+  };
 in
 
 {
   programs.retroarch = {
     enable = true;
-    cores = lib.genAttrs cores (_: { enable = true; });
+    cores = lib.genAttrs cores (_: { enable = true; }) // {
+      goosestation = { enable = true; package = goosestation; };
+    };
     settings = {
       # sort:start
       audio_driver = "pipewire";
@@ -44,6 +52,7 @@ in
       content_show_playlists = "false";
       content_show_video = "false";
       input_driver = "wayland";
+      libretro_info_path = "${coreInfo}/share/retroarch/cores";
       menu_driver = "xmb";
       rgui_browser_directory = "/tank/media/games";
       savefile_directory = "~/vault/saves";
