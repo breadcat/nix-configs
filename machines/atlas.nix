@@ -24,6 +24,7 @@
     ../common/openantigrav.nix
     ../common/packages.nix
     ../common/scanning.nix
+    ../common/ship3out.nix
     ../common/speechd.nix
     ../common/ssh.nix
     ../common/steam.nix
