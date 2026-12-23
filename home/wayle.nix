@@ -17,6 +17,7 @@ in
         border-width = 1;
         location = "bottom";
         button-rounding = "none";
+        layer = "background";
         button-variant = "basic";
         layout = [
           {
