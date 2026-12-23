@@ -24,13 +24,16 @@
   ];
 
   nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+    # sort:start
     "jocalsend"
     "libretro-genesis-plus-gx"
+    "libretro-goosestation"
     "libretro-snes9x"
     "posy-cursors"
     "steam"
     "steam-unwrapped"
     "unrar"
+    # sort:end
   ];
 
 }
