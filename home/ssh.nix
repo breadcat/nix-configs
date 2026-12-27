@@ -53,7 +53,7 @@
         Port = vars.secrets.sshport;
         IdentityFile = vars.secrets.privatekey;
       };
-      "codeberg" = {
+      "codeberg.org" = {
         Hostname = "codeberg.org";
         User = "git";
         IdentityFile = "~/vault/docs/secure/codeberg";
