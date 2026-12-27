@@ -3,17 +3,17 @@
 let
   autoUpdate = { "io.containers.autoupdate" = "registry"; };
   routeLabels = router: hostRule: port: extraLabels:
-    {
-      "traefik.enable" = "true";
-      "traefik.docker.network" = "proxy";
-      "traefik.http.routers.${router}.rule" = hostRule;
-      "traefik.http.routers.${router}.entrypoints" = "websecure";
-      "traefik.http.services.${router}.loadbalancer.server.port" = toString port;
-    } // extraLabels;
+  {
+    "traefik.enable" = "true";
+    "traefik.docker.network" = "proxy";
+    "traefik.http.routers.${router}.rule" = hostRule;
+    "traefik.http.routers.${router}.entrypoints" = "websecure";
+    "traefik.http.services.${router}.loadbalancer.server.port" = toString port;
+  } // extraLabels;
 
   host = subdomain: "Host(`${subdomain}.${vars.user.domain}`)";
 in
-{
+  {
   # Runtime
   virtualisation.podman = {
     enable = true;
@@ -178,30 +178,30 @@ in
           "traefik.http.routers.transmission-proxy.middlewares" = "transmission-auth";
           "traefik.http.middlewares.transmission-auth.basicauth.users" =
             "${vars.user.username}:${vars.secrets.htpasswd}";
+          };
+        };
+
+        transmission-rss = {
+          autoStart = true;
+          dependsOn = [ "transmission" ];
+          environment = { GID = "100"; UID = "1000"; };
+          image = "docker.io/haugene/transmission-rss";
+          labels = autoUpdate;
+          networks = [ "proxy" ];
+          volumes = [ "/home/${vars.user.username}/docker/transmission-rss/config:/etc/transmission-rss.conf" "/home/${vars.user.username}/docker/transmission-rss/seen:/etc/transmission-rss.seen" ];
+        };
+
+        vaultwarden = {
+          autoStart = true;
+          dependsOn = [ "traefik" ];
+          environment = { WEBSOCKET_ENABLED = "false"; SIGNUPS_ALLOWED = "false"; };
+          image = "docker.io/vaultwarden/server:alpine";
+          labels = autoUpdate // routeLabels "vaultwarden" (host "pass") 80 { };
+          networks = [ "proxy" ];
+          volumes = [ "/home/${vars.user.username}/docker/vaultwarden:/data" ];
         };
       };
-
-      transmission-rss = {
-        autoStart = true;
-        dependsOn = [ "transmission" ];
-        environment = { GID = "100"; UID = "1000"; };
-        image = "docker.io/haugene/transmission-rss";
-        labels = autoUpdate;
-        networks = [ "proxy" ];
-        volumes = [ "/home/${vars.user.username}/docker/transmission-rss/config:/etc/transmission-rss.conf" "/home/${vars.user.username}/docker/transmission-rss/seen:/etc/transmission-rss.seen" ];
-      };
-
-      vaultwarden = {
-        autoStart = true;
-        dependsOn = [ "traefik" ];
-        environment = { WEBSOCKET_ENABLED = "false"; SIGNUPS_ALLOWED = "false"; };
-        image = "docker.io/vaultwarden/server:alpine";
-        labels = autoUpdate // routeLabels "vaultwarden" (host "pass") 80 { };
-        networks = [ "proxy" ];
-        volumes = [ "/home/${vars.user.username}/docker/vaultwarden:/data" ];
-      };
     };
-  };
 
   # Create the shared Podman network before Traefik starts.
   systemd.services.podman-create-proxy-network = {
@@ -264,12 +264,12 @@ systemd.timers.podman-image-prune = {
 
   # Passwordless sudo access to podman commands for blog-status.nix
   security.sudo.extraRules = [
-  {
-    users = [ vars.user.username ];
-    commands = [
-      { command = "${pkgs.podman}/bin/podman ps -q"; options = [ "NOPASSWD" ]; }
-      { command = "${pkgs.podman}/bin/podman ps -aq"; options = [ "NOPASSWD" ]; }
-    ];
-  }
-];
+    {
+      users = [ vars.user.username ];
+      commands = [
+        { command = "${pkgs.podman}/bin/podman ps -q"; options = [ "NOPASSWD" ]; }
+        { command = "${pkgs.podman}/bin/podman ps -aq"; options = [ "NOPASSWD" ]; }
+      ];
+    }
+  ];
 }
