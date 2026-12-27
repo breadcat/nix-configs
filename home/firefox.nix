@@ -101,7 +101,7 @@ in
           Fingerprinting = true;
         };
         ExtensionSettings = {
-          "*".installation_mode = "blocked";
+          # "*".installation_mode = "blocked";
         }
 
         // lib.mapAttrs
