@@ -240,6 +240,24 @@ in
     wantedBy = [ "timers.target" ];
     timerConfig = { OnCalendar = "*-*-* 04:00:00"; Persistent = true; };
   };
+# Prune unused Podman images
+systemd.services.podman-image-prune = {
+  description = "Prune unused Podman images";
+  serviceConfig = {
+    Type = "oneshot";
+    ExecStart = "${pkgs.podman}/bin/podman image prune -a -f";
+  };
+};
+
+systemd.timers.podman-image-prune = {
+  description = "Weekly Podman image pruning";
+  wantedBy = [ "timers.target" ];
+  timerConfig = {
+    OnCalendar = "weekly";
+    Persistent = true;
+  };
+};
+
 
   # Firewall
   networking.firewall.allowedTCPPorts = [ 80 443 ];
