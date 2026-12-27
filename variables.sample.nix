@@ -30,11 +30,15 @@ rec {
     todosecret = "";
     pdfpassword = "";
     privatekey = "path/to/private.key";
-    zerotier = "";
     cloudflare = "";
+    wireguard ="path/to/wireguard.key";
   };
   syncthing = {
     machine1 = "id-number-1";
     machine2 = "id-number-2";
+  };
+  wireguard = {
+    host1 = "key1";
+    host2 = "key2";
   };
 }

@@ -26,7 +26,6 @@
     ../common/syncthing.nix
     ../common/upower.nix
     ../common/user.nix
-    ../common/zerotier.nix
     ../scripts/ctimerename.nix
     ../scripts/duupmove.nix
     ../scripts/power-menu.nix

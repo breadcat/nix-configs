@@ -20,7 +20,7 @@
     ../common/syncthing.nix
     ../common/user.nix
     ../common/vnstat.nix
-    ../common/zerotier.nix
+    ../common/wireguard.nix
     ../scripts/blog-duolingo.nix
     ../scripts/blog-status.nix
     ../scripts/magnets.nix
