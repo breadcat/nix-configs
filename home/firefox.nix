@@ -103,52 +103,51 @@ in
         ExtensionSettings = {
           # "*".installation_mode = "blocked";
         }
+          // lib.mapAttrs
+          (_id: addon: {
+            install_url = "https://addons.mozilla.org/firefox/downloads/latest/${addon}/latest.xpi";
+            installation_mode = "force_installed"; private_browsing = true; default_area = "menupanel";
+          })
+          extensions;
 
-        // lib.mapAttrs
-        (_id: addon: {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/${addon}/latest.xpi";
-          installation_mode = "force_installed"; private_browsing = true; default_area = "menupanel";
-        })
-        extensions;
+          "3rdparty".Extensions."uBlock0@raymondhill.net".adminSettings = {
+            selectedFilterLists = [
+              "ublock-filters"
+              "ublock-badware"
+              "ublock-privacy"
+              "ublock-unbreak"
+              "easylist"
+              "easyprivacy"
+              "plowe-0"
+              "fanboy-cookiemonster"
+              "ublock-cookies-easylist"
+              "adguard-cookies"
+              "ublock-annoyances"
+              ];
 
-        "3rdparty".Extensions."uBlock0@raymondhill.net".adminSettings = {
-          selectedFilterLists = [
-            "ublock-filters"
-            "ublock-badware"
-            "ublock-privacy"
-            "ublock-unbreak"
-            "easylist"
-            "easyprivacy"
-            "plowe-0"
-            "fanboy-cookiemonster"
-            "ublock-cookies-easylist"
-            "adguard-cookies"
-            "ublock-annoyances"
-          ];
-
+              };
+              UserMessaging = {
+              "ExtensionRecommendations" = false;
+              "FeatureRecommendations" = false;
+              "UrlbarInterventions" = false;
+              "FirefoxLabs" = false;
+              "MoreFromMozzilla" = false;
+              "SkipOnboarding" = true;
+              "Locked" = true;
+            };
+          };
         };
-        UserMessaging = {
-          "ExtensionRecommendations" = false;
-          "FeatureRecommendations" = false;
-          "UrlbarInterventions" = false;
-          "FirefoxLabs" = false;
-          "MoreFromMozzilla" = false;
-          "SkipOnboarding" = true;
-          "Locked" = true;
+
+        home.sessionVariables = {
+          BROWSER = "firefox";
+          MOZ_ENABLE_WAYLAND = 1;
         };
-      };
-    };
 
-    home.sessionVariables = {
-      BROWSER = "firefox";
-      MOZ_ENABLE_WAYLAND = 1;
-    };
+        xdg.mimeApps.defaultApplications = {
+          "text/html" = ["firefox.desktop"];
+          "text/xml" = ["firefox.desktop"];
+          "x-scheme-handler/http" = ["firefox.desktop"];
+          "x-scheme-handler/https" = ["firefox.desktop"];
+        };
 
-    xdg.mimeApps.defaultApplications = {
-      "text/html" = ["firefox.desktop"];
-      "text/xml" = ["firefox.desktop"];
-      "x-scheme-handler/http" = ["firefox.desktop"];
-      "x-scheme-handler/https" = ["firefox.desktop"];
-    };
-
-  }
+      }
