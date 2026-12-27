@@ -118,7 +118,7 @@ in
 
       hugo = {
         autoStart = true;
-        cmd = [ "server" "--watch=true" "--disableLiveReload" "--minify" "--source=/src" "--baseURL=https://${vars.user.domain}" "--bind=0.0.0.0" "--appendPort=false" "--buildFuture" "--renderToMemory" ];
+        cmd = [ "server" "--watch=true" "--disableLiveReload" "--minify" "--source=/src" "--baseURL=https://${vars.user.domain}" "--bind=0.0.0.0" "--appendPort=false" "--buildDrafts" "--renderToMemory" ];
         dependsOn = [ "traefik" ];
         image = "ghcr.io/gohugoio/hugo";
         labels = autoUpdate // routeLabels "hugo" "Host(`${vars.user.domain}`) || Host(`blog.${vars.user.domain}`) || Host(`www.${vars.user.domain}`)" 1313 { };
