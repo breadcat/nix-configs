@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 let
-  oag-launcher = pkgs.writeShellScriptBin "oag-launcher" ''
+  wipeout-launcher = pkgs.writeShellScriptBin "wipeout-launcher" ''
     set -u
 
     GAME_DIR="/tank/media/games"
@@ -16,6 +16,9 @@ let
       label=""
 
       case "$filename" in
+        "WipEout 3 - Special Edition (Europe) (En,Fr,De,Es,It).chd")
+          label="WipEout 3"
+          ;;
         "WipEout Pure (Europe) (En,Fr,De,Es,It).chd")
           label="WipEout Pure"
           ;;
@@ -64,7 +67,16 @@ let
 
     for i in "''${!labels[@]}"; do
       if [[ "''${labels[$i]}" == "$selected" ]]; then
-        exec oag-game "''${paths[$i]}"
+        path="''${paths[$i]}"
+
+        case "''${path##*/}" in
+          "WipEout 3 - Special Edition (Europe) (En,Fr,De,Es,It).chd")
+            exec ship3out --preset remastered -f --disc-image "$path"
+            ;;
+          *)
+            exec oag-game "$path"
+            ;;
+        esac
       fi
     done
 
@@ -72,5 +84,5 @@ let
   '';
 in
 {
-  environment.systemPackages = [ oag-launcher ];
+  environment.systemPackages = [ wipeout-launcher ];
 }

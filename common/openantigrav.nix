@@ -2,7 +2,7 @@
 { pkgs, ... }:
 
 {
-    imports = [ ../scripts/oag-launcher.nix ];
+    imports = [ ../scripts/wipeout-launcher.nix ];
 
     environment.systemPackages = [
     (pkgs.stdenvNoCC.mkDerivation rec {
