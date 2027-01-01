@@ -37,7 +37,6 @@
     ../scripts/blog-sort-languages.nix
     ../scripts/ctimerename.nix
     ../scripts/duplicate-filenames.nix
-    ../scripts/duupmove.nix
     ../scripts/overtid.nix
     ../scripts/payslips.nix
     ../scripts/pbx.nix

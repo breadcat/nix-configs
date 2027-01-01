@@ -27,7 +27,6 @@
     ../common/upower.nix
     ../common/user.nix
     ../scripts/ctimerename.nix
-    ../scripts/duupmove.nix
     ../scripts/power-menu.nix
     ../scripts/restic.nix
     ../scripts/vidyaplace.nix

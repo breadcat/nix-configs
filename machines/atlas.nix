@@ -34,7 +34,6 @@
     ../common/zram.nix
     ../scripts/ctimerename.nix
     ../scripts/duplicate-filenames.nix
-    ../scripts/duupmove.nix
     ../scripts/hyprland-alt-toggle.nix
     ../scripts/power-menu.nix
     ../scripts/restic.nix
